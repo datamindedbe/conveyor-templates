@@ -1,4 +1,4 @@
-FROM public.ecr.aws/dataminded/dbt:v1.11.2
+FROM public.ecr.aws/dataminded/dbt:v1.12.6
 
 WORKDIR /app
 COPY . .
