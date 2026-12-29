@@ -1,5 +1,17 @@
 <a name="unreleased"></a>
 
+## [Unreleased]
+
+### features
+- Upgrade dbt to 1.12.6
+- Upgrade cookiecutter to 2.7.1
+- Upgrade Python to 3.13
+
+### fixes
+- Render the managed role settings in the dbt template for boolean cookiecutter values
+- Stop the dbt tasks from looking for `profiles.yml` in the parent directory of the project
+- Remove the redundant project and profiles directory flags from the dbt Makefile
+
 ## [1.7.3 - 2026-01-13]
 
 ### features

@@ -74,6 +74,10 @@ def test_dbt_postgres_template(cookies):
     assert_file_contains_content(
         result.project_path / "dags/postgres_test.py", "factory.add_tasks_to_dag("
     )
+    # The factory defaults to --profiles-dir ./.., but profiles.yml is in the project root
+    dag_content = (result.project_path / "dags/postgres_test.py").read_text()
+    assert "task_arguments=[" in dag_content
+    assert "--profiles-dir" not in dag_content
     assert not result.project_path.joinpath("query_duckdb.python").exists()
 
 

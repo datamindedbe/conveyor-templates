@@ -1,6 +1,6 @@
-cookiecutter==2.6.0
-dbt-core==1.11.2
-dbt-postgres==1.10.0
-dbt-redshift==1.10.0
-dbt-bigquery==1.11.0
-dbt-snowflake==1.11.1
+cookiecutter==2.7.1
+dbt-core==1.12.6
+dbt-postgres==1.11.0
+dbt-redshift==1.11.1
+dbt-bigquery==1.12.1
+dbt-snowflake==1.12.4

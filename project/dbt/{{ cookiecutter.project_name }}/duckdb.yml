@@ -7,7 +7,7 @@ default:
       extensions:
         - httpfs
         - parquet
-      {%- if cookiecutter.conveyor_managed_role == "Yes" %}
+      {%- if cookiecutter.conveyor_managed_role %}
       use_credential_provider: aws
       {%- endif %}
     local:

@@ -1,10 +1,6 @@
 current_dir:=$(shell pwd)
-project_name:={{ cookiecutter.project_name|replace("-", "_") }}
-rel_project_dir:=$(project_name)
-abs_project_dir:=$(current_dir)
-abs_profiles_dir:=$(current_dir)
 env_file:=$(current_dir)/.env
-dbt_image_version:=v1.6.0
+dbt_image_version:=v1.12.6
 os_docker_flag:=
 ifeq ($(shell uname -s),Linux)
 	os_docker_flag += --add-host host.docker.internal:host-gateway
@@ -22,20 +18,20 @@ shell: env
 	eval "$(docker_dbt_shell_command)"
 
 deps:
-	dbt deps --profiles-dir $(abs_profiles_dir) --project-dir $(abs_project_dir) $(call args,$@)
+	dbt deps $(call args,$@)
 
 manifest: env
-	eval "$(docker_dbt_command)" ls --profiles-dir ./ --project-dir ./ $(call args,$@)
-	cp $(abs_project_dir)/target/manifest.json $(current_dir)/dags/manifest.json
+	eval "$(docker_dbt_command)" ls $(call args,$@)
+	cp $(current_dir)/target/manifest.json $(current_dir)/dags/manifest.json
 
 debug:
-	dbt debug --profiles-dir $(abs_profiles_dir) --project-dir $(abs_project_dir) $(call args,$@)
+	dbt debug $(call args,$@)
 
 test:
-	dbt test --profiles-dir $(abs_profiles_dir) --project-dir $(abs_project_dir) $(call args,$@)
+	dbt test $(call args,$@)
 
 run:
-	dbt run --profiles-dir $(abs_profiles_dir) --project-dir $(abs_project_dir) $(call args,$@)
+	dbt run $(call args,$@)
 
 docs:
-	dbt docs serve --profiles-dir $(abs_profiles_dir) --project-dir $(abs_project_dir) $(call args,$@)
+	dbt docs serve $(call args,$@)

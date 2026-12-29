@@ -26,15 +26,23 @@ ConveyorContainerOperatorV2(
     dag=dag,
     task_id="task1",
     arguments=["build", "--target", "dev"],
-{%- if cookiecutter.conveyor_managed_role == "Yes" %}
+{%- if cookiecutter.conveyor_managed_role %}
     aws_role="{{ cookiecutter.project_name }}-{% raw %}{{ macros.conveyor.env() }}{% endraw %}",
 {%- endif %}
 )
 {%- else %}
 factory = ConveyorDbtTaskFactory(
-{%- if cookiecutter.conveyor_managed_role == "Yes" %}
+{%- if cookiecutter.conveyor_managed_role %}
     task_aws_role="{{ cookiecutter.project_name }}-{% raw %}{{ macros.conveyor.env() }}{% endraw %}",
 {%- endif %}
+    task_arguments=[
+        "--no-use-colors",
+        "{command}",
+        "--target",
+        "{% raw %}{{ macros.conveyor.env() }}{% endraw %}",
+        "--select",
+        "{model}",
+    ],
 )
 factory.add_tasks_to_dag(dag=dag)
 {% endif -%}

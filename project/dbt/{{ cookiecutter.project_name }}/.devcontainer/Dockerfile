@@ -20,11 +20,11 @@ RUN if [ "${NODE_VERSION}" != "none" ]; then su vscode -c "umask 0002 && . /usr/
 # [Optional] Uncomment this line to install global node packages.
 # RUN su vscode -c "source /usr/local/share/nvm/nvm.sh && npm install -g <your-package-here>" 2>&1
 
-ARG dbt_core_ref=dbt-core@v1.8.3
-ARG dbt_postgres_ref=dbt-core@v1.8.2
-ARG dbt_redshift_ref=dbt-redshift@v1.8.1
-ARG dbt_bigquery_ref=dbt-bigquery@v1.8.2
-ARG dbt_snowflake_ref=dbt-snowflake@v1.8.3
+ARG dbt_core_version=1.12.6
+ARG dbt_postgres_version=1.11.0
+ARG dbt_redshift_version=1.11.1
+ARG dbt_bigquery_version=1.12.1
+ARG dbt_snowflake_version=1.12.4
 
 RUN apt-get update \
   && apt-get dist-upgrade -y \
@@ -48,10 +48,12 @@ ENV LANG=C.UTF-8
 
 # Update python and install
 RUN python -m pip install --upgrade pip setuptools wheel --no-cache-dir
-RUN python -m pip install --no-cache "git+https://github.com/dbt-labs/${dbt_redshift_ref}#egg=dbt-redshift"
-RUN python -m pip install --no-cache "git+https://github.com/dbt-labs/${dbt_bigquery_ref}#egg=dbt-bigquery"
-RUN python -m pip install --no-cache "git+https://github.com/dbt-labs/${dbt_snowflake_ref}#egg=dbt-snowflake"
-RUN python -m pip install --no-cache "git+https://github.com/dbt-labs/${dbt_postgres_ref}#egg=dbt-postgres&subdirectory=plugins/postgres"
+RUN python -m pip install --no-cache \
+    "dbt-core==${dbt_core_version}" \
+    "dbt-postgres==${dbt_postgres_version}" \
+    "dbt-redshift==${dbt_redshift_version}" \
+    "dbt-bigquery==${dbt_bigquery_version}" \
+    "dbt-snowflake==${dbt_snowflake_version}"
 
 # install sqlfluff (optional, but recommended)
 RUN python -m pip install --no-cache sqlfluff
