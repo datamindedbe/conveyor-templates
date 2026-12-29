@@ -18,7 +18,7 @@ default_args = {
 
 
 dag = DAG(
-    "{{ cookiecutter.project_name }}", default_args=default_args, schedule_interval="{{ cookiecutter.workflow_schedule }}", max_active_runs=1
+    "{{ cookiecutter.project_name }}", default_args=default_args, schedule="{{ cookiecutter.workflow_schedule }}", catchup=False, max_active_runs=1
 )
 
 {%- if cookiecutter.database_type == "duckdb" %}
