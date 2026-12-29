@@ -1,9 +1,7 @@
 import argparse
+import json
 import logging
 import sys
-
-import requests
-from typing import Optional
 
 
 def main():
@@ -27,35 +25,38 @@ def run(env: str, date: str):
     :return: None
     """
     # execute ETL pipeline
-    data = extract_data()
-    logging.info("Downloaded the weather info, now loading it")
-    if data is None:
-        logging.error("Received no weather data")
-    load_data(data, env)
+    data = extract_data(date)
+    logging.info(f"Extracted {len(data)} records, now loading them")
+    load_data(data, env, date)
 
 
-def extract_data() -> Optional[str]:
-    """
-    Gets the data from the open weather map api and returns the result.
+def extract_data(date: str) -> list[dict]:
+    """Returns some example data, replace this with reading from your own source.
+
+    :param date: The date to get the data for
     :return: The weather data
     """
-    return requests.get(
-        "https://samples.openweathermap.org/data/2.5/weather?q=Leuven&appid=b6907d289e10d714a6e88b30761fae22"
-    )
+    return [
+        {"date": date, "city": "Leuven", "temperature": 11.5},
+        {"date": date, "city": "Brussels", "temperature": 12.1},
+        {"date": date, "city": "Antwerp", "temperature": 11.8},
+    ]
 
 
-def load_data(data: str, env: str):
-    """Writes the data on s3
+def load_data(data: list[dict], env: str, date: str):
+    """Prints the data, replace this with writing to your own storage.
 
-    :param data: The string to write
+    :param data: The records to write
     :param env: The environment
+    :param date: The date of the data
     :return: None
     """
-    print(data)
-    # Uncomment the following block to write to s3
+    body = json.dumps(data)
+    print(body)
+    # Uncomment the following block and import boto3 to write to s3
     # s3 = boto3.resource("s3")
-    # s3_object = s3.Object("DEFAULT_S3", f"raw/weather/ds={config.date}/weather.json")
-    # s3_object.put(Body=r.text)
+    # s3_object = s3.Object("DEFAULT_S3", f"raw/weather/ds={date}/weather.json")
+    # s3_object.put(Body=body)
 
 
 if __name__ == "__main__":
