@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.8.0 - 2026-12-30]
+
 ### features
 - Upgrade dbt to 1.12.6
 - Upgrade cookiecutter to 2.7.1
