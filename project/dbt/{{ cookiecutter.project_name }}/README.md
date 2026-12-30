@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - [dbt](https://docs.getdbt.com/dbt-cli/installation/)
-- [pyenv](https://github.com/pyenv/pyenv) (recommended)
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) (recommended), to install Python if you want to run dbt locally
 
 ## Project Structure
 

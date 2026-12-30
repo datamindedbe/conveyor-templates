@@ -4,6 +4,9 @@
 ARG VARIANT="3.13-bookworm"
 FROM mcr.microsoft.com/devcontainers/python:3-${VARIANT}
 
+# Install uv, which `make install` uses to set up the project
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
 # [Choice] Node.js version: none, lts/*, 16, 14, 12, 10
 ARG NODE_VERSION="none"
 RUN if [ "${NODE_VERSION}" != "none" ]; then su vscode -c "umask 0002 && . /usr/local/share/nvm/nvm.sh && nvm install ${NODE_VERSION} 2>&1"; fi

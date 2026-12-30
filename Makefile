@@ -1,18 +1,24 @@
-test: flake8 black
-	. venv/bin/activate; pytest tests
+.PHONY: install requirements upgrade-requirements test flake8 black
 
-flake8:
-	. venv/bin/activate; flake8 tests
-
-black:
-	. venv/bin/activate; black tests
-
-requirements:
-	uv pip compile requirements.in --upgrade -o requirements.txt
-	uv pip compile dev-requirements.in --upgrade -c requirements.txt -o dev-requirements.txt
+python_version:=$(shell cat .python-version)
 
 install:
-	python3 -m venv venv
-	. venv/bin/activate; \
-		pip install -r requirements.txt; \
-		pip install -r dev-requirements.txt
+	uv venv --allow-existing
+	uv pip install -r requirements.txt -r dev-requirements.txt
+
+requirements:
+	uv pip compile requirements.in --python-version $(python_version) -o requirements.txt
+	uv pip compile dev-requirements.in --python-version $(python_version) -c requirements.txt -o dev-requirements.txt
+
+upgrade-requirements:
+	uv pip compile requirements.in --python-version $(python_version) --upgrade -o requirements.txt
+	uv pip compile dev-requirements.in --python-version $(python_version) --upgrade -c requirements.txt -o dev-requirements.txt
+
+test: flake8 black
+	. .venv/bin/activate; pytest tests
+
+flake8:
+	. .venv/bin/activate; flake8 tests
+
+black:
+	. .venv/bin/activate; black tests

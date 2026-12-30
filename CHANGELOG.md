@@ -18,6 +18,9 @@
 - Remove the opsgenie alert from the alert package
 - Upgrade the alert package to Python 3.13, and fix its docker image that could not be built
 - Remove Gitpod from the templates, `gitpod` is no longer an option for `dev_environment`
+- Use uv instead of pip-tools to compile the requirements of the python, pyspark and alert templates
+- Use uv instead of pyenv to install Python, and add `make install` to set up a project
+- Install uv in the devcontainers of the python and pyspark templates
 
 ### fixes
 - Render the managed role settings in the dbt template for boolean cookiecutter values

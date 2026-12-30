@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- [pyenv](https://github.com/pyenv/pyenv) (recommended)
+- [uv](https://docs.astral.sh/uv/getting-started/installation/), to install Python and the dependencies with `make install`, and to compile the requirements with `make requirements`
 - setting up slack alerting (optional)
 
 ### Configuring slack alerting
