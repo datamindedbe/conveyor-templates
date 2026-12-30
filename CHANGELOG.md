@@ -22,6 +22,7 @@
 - Render the managed role settings in the dbt template for boolean cookiecutter values
 - Stop the dbt tasks from looking for `profiles.yml` in the parent directory of the project
 - Remove the redundant project and profiles directory flags from the dbt Makefile
+- Generate projects on Python 3.12 and later without needing `setuptools`
 
 ## [1.7.3 - 2026-01-13]
 

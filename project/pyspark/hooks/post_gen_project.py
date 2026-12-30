@@ -1,16 +1,11 @@
 #!/usr/bin/env python
 import os
 import shutil
-from distutils.util import strtobool
 
-conveyor_managed_role = "{{ cookiecutter.conveyor_managed_role }}"
+conveyor_managed_role = "{{ cookiecutter.conveyor_managed_role }}" == "True"
 cloud = "{{ cookiecutter.cloud }}"
 project_type = "{{ cookiecutter.project_type }}"
 dev_environment = "{{ cookiecutter.dev_environment }}"
-
-
-def conveyor_managed_role_enabled():
-    return bool(strtobool(conveyor_managed_role))
 
 
 def delete_resource(resource):
@@ -21,7 +16,7 @@ def delete_resource(resource):
 
 
 def cleanup_resources():
-    if not conveyor_managed_role_enabled() or cloud == "azure":
+    if not conveyor_managed_role or cloud == "azure":
         shutil.rmtree("resources")
 
 

@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 import os
 import shutil
-from distutils.util import strtobool
 
 import yaml
 import logging
@@ -9,7 +8,7 @@ import logging
 MANIFEST = "manifest.yml"
 GROUP_ID = "{{ cookiecutter.group_id }}"
 MODULE_NAME = "{{ cookiecutter.module_name }}"
-conveyor_managed_role = "{{ cookiecutter.conveyor_managed_role }}"
+conveyor_managed_role = "{{ cookiecutter.conveyor_managed_role }}" == "True"
 cloud = "{{ cookiecutter.cloud }}"
 project_type = "{{ cookiecutter.project_type }}"
 dev_environment = "{{ cookiecutter.dev_environment }}"
@@ -39,7 +38,7 @@ def create_group_id_directories():
 
 
 def cleanup_resources():
-    if not bool(strtobool(conveyor_managed_role)) or cloud == "azure":
+    if not conveyor_managed_role or cloud == "azure":
         shutil.rmtree("resources")
 
 
