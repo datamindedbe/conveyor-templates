@@ -1,21 +1,23 @@
-.PHONY: build
+.PHONY: build requirements upgrade-requirements install lint
+
+python_version:=$(shell cat .python-version)
 
 build:
 
 requirements:
-	pip-compile requirements.in --no-header
+	uv pip compile requirements.in --python-version $(python_version) -o requirements.txt
+	uv pip compile dev-requirements.in --python-version $(python_version) -o dev-requirements.txt
+
+upgrade-requirements:
+	uv pip compile requirements.in --python-version $(python_version) --upgrade -o requirements.txt
+	uv pip compile dev-requirements.in --python-version $(python_version) --upgrade -o dev-requirements.txt
 
 install:
-	python -m venv venv
-	( \
-       . venv/bin/activate; \
-       pip install -r requirements.txt; \
-       pip install -r dev-requirements.txt; \
-       pip install -e .; \
-    )
+	uv venv --allow-existing
+	uv pip install -r requirements.txt -r dev-requirements.txt -e .
 
 lint:
-	. venv/bin/activate; \
+	. .venv/bin/activate; \
 	python3 -m black src; \
 	python3 -m flake8 src; \
 	python3 -m isort src; \

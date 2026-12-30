@@ -1,27 +1,23 @@
 # How to develop on these templates
 
-To develop on these templates you should set up a virtual environment and activate it.
-For example:
+To develop on these templates you need [uv](https://docs.astral.sh/uv/getting-started/installation/).
+Set up a virtual environment with all the required packages and activate it:
 
 ```bash
-virtualenv venv
-source venv/bin/activate
+make install
+source .venv/bin/activate
 ```
 
-Then you can install the required packages in that environment:
+uv installs the Python version of the `.python-version` file if you do not have it yet.
+
+If you add a dependency, add it to the `requirements.in` file or the `dev-requirements.in` file and run:
 
 ```bash
-pip install -r requirements.txt
-pip install -r dev-requirements.txt
+make requirements
+make install
 ```
 
-If you ever need to update the dependencies or test dependencies you should update 
-the `requirements.in` file or the `dev-requirements.in` file and run the command:
-
-```
-pip-compile requirements.in --upgrade
-pip-compile dev-requirements.in --upgrade
-```
+To upgrade all dependencies to their latest version, run `make upgrade-requirements` instead of `make requirements`.
 
 To run the tests, flake8 and black you can use the makefile:
 
