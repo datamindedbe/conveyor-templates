@@ -8,6 +8,9 @@
 - Upgrade Python to 3.13
 - Upgrade the spark template to Spark 4.1.4, Scala 2.13.17, Java 21 and Gradle 8.14, on the image that supports AWS Glue as Hive metastore
 - Make the DAG of the spark template work on Airflow 3, with a recent start date and without catchup
+- Upgrade the python template to Python 3.13 and update its dependencies
+- Stop calling an external weather API in the sample job of the python template
+- Make the DAG of the python template work on Airflow 3, with a recent start date and without catchup
 
 ### fixes
 - Render the managed role settings in the dbt template for boolean cookiecutter values

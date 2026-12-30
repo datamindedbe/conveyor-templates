@@ -1,7 +1,7 @@
 {
   "project_name": "python",
   "module_name": "python",
-  "workflow_start_date": "2020-01-01",
+  "workflow_start_date": "2026-12-01",
   "workflow_schedule": "@daily",
   "cloud": [
     "aws",
