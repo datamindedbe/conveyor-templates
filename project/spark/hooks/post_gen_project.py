@@ -61,15 +61,8 @@ def cleanup_batch_resources():
 def cleanup_development_environment():
     match dev_environment:
         case "local":
-            os.remove(".gitpod.yml")
             shutil.rmtree(".devcontainer")
-            os.remove(".gitpod.dockerfile")
-        case "gitpod":
-            shutil.rmtree(".devcontainer")
-        case "codespaces":
-            os.remove(".gitpod.yml")
-            os.remove(".gitpod.dockerfile")
-        case "all":
+        case "codespaces" | "all":
             pass
 
 
