@@ -17,6 +17,7 @@
 - Make the alert package work on Airflow 3, without the slack provider
 - Remove the opsgenie alert from the alert package
 - Upgrade the alert package to Python 3.13, and fix its docker image that could not be built
+- Remove Gitpod from the templates, `gitpod` is no longer an option for `dev_environment`
 
 ### fixes
 - Render the managed role settings in the dbt template for boolean cookiecutter values

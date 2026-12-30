@@ -10,7 +10,6 @@
   "conveyor_managed_role": true,
   "dev_environment": [
     "local",
-    "gitpod",
     "codespaces",
     "all"
   ]

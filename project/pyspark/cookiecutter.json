@@ -13,7 +13,6 @@
   ],
   "dev_environment": [
     "local",
-    "gitpod",
     "codespaces",
     "all"
   ]
