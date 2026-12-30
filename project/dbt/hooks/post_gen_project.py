@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 import os
 import shutil
-from distutils.util import strtobool
 from dbt.cli.main import dbtRunner
 
 from dataclasses import dataclass
@@ -9,7 +8,7 @@ from dataclasses import dataclass
 project_name = "{{ cookiecutter.project_name }}".replace(
     "-", "_"
 )  # dbt does not like projects with -
-conveyor_managed_role = "{{ cookiecutter.conveyor_managed_role }}"
+conveyor_managed_role = "{{ cookiecutter.conveyor_managed_role }}" == "True"
 cloud = "{{ cookiecutter.cloud }}"
 database_type = "{{ cookiecutter.database_type }}"
 available_adapters = ["bigquery", "postgres", "redshift", "snowflake", "duckdb"]
@@ -63,7 +62,7 @@ def create_profile_from_samples(target_dir: str, adapter: str):
 
 
 def cleanup_resources():
-    if not bool(strtobool(conveyor_managed_role)) or cloud == "azure":
+    if not conveyor_managed_role or cloud == "azure":
         shutil.rmtree("resources")
 
 
