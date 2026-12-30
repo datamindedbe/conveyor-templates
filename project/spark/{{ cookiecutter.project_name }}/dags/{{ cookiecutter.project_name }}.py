@@ -1,12 +1,11 @@
 from airflow import DAG
 from conveyor.operators import ConveyorSparkSubmitOperatorV2
-from airflow.utils import dates
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 default_args = {
     "owner": "Conveyor",
     "depends_on_past": False,
-    "start_date": dates.days_ago(2),
+    "start_date": datetime(year=2026, month=12, day=1),
     "email": [],
     "email_on_failure": False,
     "email_on_retry": False,
@@ -18,7 +17,8 @@ default_args = {
 dag = DAG(
     "{{ cookiecutter.project_name }}",
     default_args=default_args,
-    schedule_interval="@daily",
+    schedule="@daily",
+    catchup=False,
     max_active_runs=1,
 )
 
@@ -28,7 +28,6 @@ sample_task = ConveyorSparkSubmitOperatorV2(
     num_executors="1",
     driver_instance_type="mx.small",
     executor_instance_type="mx.small",
-    spark_main_version=3,
     {% if cookiecutter.conveyor_managed_role -%}
     aws_role="{{ cookiecutter.project_name }}-{% raw %}{{ macros.conveyor.env() }}{% endraw %}",
     {%- endif %}

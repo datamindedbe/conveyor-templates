@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - [sdkman](https://sdkman.io/) (recommended)
-- [java8](https://docs.scala-lang.org/overviews/jdk-compatibility/overview.html)
+- Java 21, the same version as the Conveyor Spark image
 
 
 ## Project Structure

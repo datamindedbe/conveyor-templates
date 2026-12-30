@@ -1,3 +1,3 @@
-FROM public.ecr.aws/dataminded/spark-k8s-glue:v3.5.6-hadoop-3.3.6-v1
+FROM public.ecr.aws/dataminded/spark-k8s-glue:v4.1.4-hadoop-3.5.0-v2
 
 COPY build/libs/*-all.jar /opt/spark/user-files/app.jar
