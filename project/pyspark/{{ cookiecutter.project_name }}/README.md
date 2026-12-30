@@ -3,6 +3,7 @@
 ## Prerequisites
 
 - [pyenv](https://github.com/pyenv/pyenv) (recommended)
+- Java 17 or 21, to run Spark locally
 
 ## Project Structure
 
