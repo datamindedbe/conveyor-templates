@@ -16,11 +16,11 @@ pip install -r dev-requirements.txt
 ```
 
 If you ever need to update the dependencies or test dependencies you should update 
-the `requirements.in` file or the `dev-requirements.in` file and run the command:
+the `requirements.in` file or the `dev-requirements.in` file and run the following command,
+which needs [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
-```
-pip-compile requirements.in --upgrade
-pip-compile dev-requirements.in --upgrade
+```bash
+make requirements
 ```
 
 To run the tests, flake8 and black you can use the makefile:

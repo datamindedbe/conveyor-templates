@@ -3,6 +3,7 @@
 ## Prerequisites
 
 - [pyenv](https://github.com/pyenv/pyenv) (recommended)
+- [uv](https://docs.astral.sh/uv/getting-started/installation/), to compile the requirements
 - Java 17 or 21, to run Spark locally
 
 ## Project Structure
@@ -41,16 +42,16 @@ The main Python module contains the ETL job `app.py`. By default `app.py` accept
 In building your Python application and its dependencies for production, you want to make sure that your builds are predictable and deterministic.
  Therefore, always pin your dependencies. You can read more in the article: [Better package management](https://nvie.com/posts/better-package-management/)
 
-When using pip-tools to manage dependencies, you define your dependencies in the `requirements.in` file.
-This file can then be compiled into the `requirements.txt` file by running the command `pip-compile requirements.in` from your shell.
+You define your dependencies in the `requirements.in` file.
+This file can then be compiled into the `requirements.txt` file by running the command `make requirements` from your shell, which uses [uv](https://docs.astral.sh/uv/).
 
 This compilation step makes sure every dependency gets pinned in the `requirements.txt` file,
 ensuring that project won't break because of transitive dependencies being silently updated.
 When a dependency does need to be updated, you can update the `requirements.in` file and re-compile it.
 With this method, package updates always happen as a conscious decision by the developer.
 
-The `pip-compile` command should be run from the same virtual environment as your project so conditional dependencies that require a specific Python version,
-or other environment markers, resolve relative to your project's environment.
+The `Makefile` compiles for the Python version of the Docker image, so it does not matter which Python version you have installed locally.
+Change it there when you change the Python version of your project.
 
 ### Adding another job to the spark application
 
@@ -74,7 +75,6 @@ Setup virtual environment:
 - `pyenv local` to use a correct python version
 - `python -m venv venv` to create a virtual environment
 - `source ./venv/bin/activate` to activate the virtual environment
-- `pip install pip-tools` to install pip tools
 
 Tasks:
 - `pip install -r requirements.txt` to install dependencies
@@ -83,8 +83,8 @@ Tasks:
 - `python -m pytest --cov=src tests` runs all the tests and check coverage
 - `python -m black dags src tests --check` checks PEP8 compliance issues
 - `python -m black dags src tests` fixes PEP8 compliance issues
-- `pip-compile requirements.in` if you add new requirements this regenerates a new requirements.txt
-- `pip-compile dev-requirements.in` if you add new requirements this regenerates a new dev-requirements.txt, you should also do this when have updated your requirements.in
+- `make requirements` if you add new requirements, this regenerates `requirements.txt` and `dev-requirements.txt`
+- `make upgrade-requirements` upgrades all requirements to their latest version
 
 {%- if "streaming" in cookiecutter.project_type %}
 
