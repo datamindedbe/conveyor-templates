@@ -14,6 +14,9 @@
 - Upgrade the pyspark template to Spark 4.1.4 and Python 3.14, on the image that supports AWS Glue as Hive metastore
 - Make the DAG of the pyspark template work on Airflow 3
 - Make the DAG of the dbt template work on Airflow 3, with a recent start date and without catchup
+- Make the alert package work on Airflow 3, without the slack provider
+- Remove the opsgenie alert from the alert package
+- Upgrade the alert package to Python 3.13, and fix its docker image that could not be built
 
 ### fixes
 - Render the managed role settings in the dbt template for boolean cookiecutter values

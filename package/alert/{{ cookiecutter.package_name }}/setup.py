@@ -11,12 +11,12 @@ here = path.abspath(path.dirname(__file__))
 
 # get the dependencies and installs
 with open("requirements.txt", "r", encoding="utf-8") as f:
-    requires = [x.strip() for x in f if x.strip()]
+    requires = [x.strip() for x in f if x.strip() and not x.strip().startswith("#")]
 
 setup(
     name=name,
     version="0.1.4",
-    python_requires=">=3.10, <3.12",
+    python_requires=">=3.13",
     packages=find_packages("src"),
     package_dir={"": "src"},
     py_modules=[splitext(basename(path))[0] for path in glob("src/*.py")],

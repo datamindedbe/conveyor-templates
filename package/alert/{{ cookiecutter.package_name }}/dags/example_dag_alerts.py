@@ -10,7 +10,7 @@ complex_alert = packages.load("{{ cookiecutter.package_name }}.complex_alert", t
 default_args = {
     "owner": "Data Minded",
     "depends_on_past": False,
-    "start_date": datetime.now() - timedelta(days=2),
+    "start_date": datetime(year=2026, month=12, day=1),
     "email": [],
     "email_on_failure": False,
     "email_on_retry": False,
@@ -19,31 +19,33 @@ default_args = {
 }
 
 with DAG(
-        "{{ cookiecutter.package_name }}",
+        "example-dag-alert-complex-callback",
         default_args={
             **default_args,
             "on_failure_callback": complex_alert.complex_failure_alert,
         },
-        schedule_interval="@daily",
+        schedule="@daily",
+        catchup=False,
         max_active_runs=1,
 ):
     ConveyorContainerOperatorV2(
         task_id="failing-task-with-complex-callback",
         cmds=["unexisting"],
-        image="python:3.11.9-alpine",
+        image="python:3.13-alpine",
     )
 
 with DAG(
-        "{{ cookiecutter.package_name }}",
+        "example-dag-alert-simple-callback",
         default_args={
             **default_args,
             "on_failure_callback": simple_alert.simple_slack_alert,
         },
-        schedule_interval="@daily",
+        schedule="@daily",
+        catchup=False,
         max_active_runs=1,
 ):
     ConveyorContainerOperatorV2(
         task_id="failing-task-with-simple-callback",
         cmds=["unexisting"],
-        image="python:3.11.9-alpine",
+        image="python:3.13-alpine",
     )

@@ -9,12 +9,14 @@ def complex_failure_alert(ctx) -> None:
     :return: None
     """
     ti = ctx["task_instance"]
-    execution_date = ti.execution_date.isoformat()
+    # Runs that are triggered manually do not always have a logical date
+    logical_date = ctx.get("logical_date")
+    execution_date = logical_date.isoformat() if logical_date else ctx["run_id"]
     start_date = ti.start_date.isoformat()
 
     arguments = [
         "--state",
-        str(ti.state),
+        ti.state.value,
         "--task",
         ti.task_id,
         "--dag",
