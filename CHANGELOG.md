@@ -13,6 +13,7 @@
 - Make the DAG of the python template work on Airflow 3, with a recent start date and without catchup
 - Upgrade the pyspark template to Spark 4.1.4 and Python 3.14, on the image that supports AWS Glue as Hive metastore
 - Make the DAG of the pyspark template work on Airflow 3
+- Make the DAG of the dbt template work on Airflow 3, with a recent start date and without catchup
 
 ### fixes
 - Render the managed role settings in the dbt template for boolean cookiecutter values
